@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>About | Skillnex Academy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+  header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:6px 32px;
+  background:#000;
+  border-bottom:1px solid #1f1f1f;
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.logo img{
+  height:60px;
+}
+
+nav a{
+  color:#cfcfcf;
+  text-decoration:none;
+  margin-left:24px;
+  font-weight:500;
+}
+nav a:hover{
+  color:#00e5a8;
+}
+
+.menu-toggle{
+  display:none;
+  font-size:26px;
+  cursor:pointer;
+}
+@media (max-width: 900px) {
+      header {
+        padding: 14px 20px;
+      }
+
+      nav a {
+        margin-left: 14px;
+        font-size: 14px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 50px 20px;
+      }
+
+      .hero h1 {
+        font-size: 34px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      nav {
+        position: absolute;
+        top: 64px;
+        right: 0;
+        background: #000;
+        width: 100%;
+        display: none;
+        flex-direction: column;
+        border-top: 1px solid #1f1f1f;
+      }
+
+      nav a {
+        padding: 14px 20px;
+        border-bottom: 1px solid #1f1f1f;
+      }
+
+      .hero h1 {
+        font-size: 28px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+    }
+
+    .hero h1 {
+      font-size: 28px;
+    }
+
+    .hero p {
+      font-size: 16px;
+    }
+
+   * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #0f0f0f;
+      color: #ffffff;
+    }
+
+      @media (max-width: 900px) {
+      header {
+        padding: 14px 20px;
+      }
+
+      nav a {
+        margin-left: 14px;
+        font-size: 14px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 50px 20px;
+      }
+
+      .hero h1 {
+        font-size: 34px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      nav {
+        position: absolute;
+        top: 64px;
+        right: 0;
+        background: #000;
+        width: 100%;
+        display: none;
+        flex-direction: column;
+        border-top: 1px solid #1f1f1f;
+      }
+
+      nav a {
+        padding: 14px 20px;
+        border-bottom: 1px solid #1f1f1f;
+      }
+
+      .hero h1 {
+        font-size: 28px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+    }
+
+    .hero h1 {
+      font-size: 28px;
+    }
+
+    .hero p {
+      font-size: 16px;
+    }
+
+
+/* ================= ABOUT ================= */
+.about{
+  text-align:center;
+  max-width:900px;
+  margin:auto;
+  padding:80px 20px 20px;
+}
+.about h1{
+  font-size:36px;
+  margin-bottom:14px;
+}
+.about p{
+  color:#cfcfcf;
+  font-size:17px;
+  line-height:1.6;
+}
+
+/* ================= SECTION TITLE ================= */
+.section-title{
+  text-align:center;
+  font-size:28px;
+  margin:40px 0 10px;
+  font-weight:600;
+}
+
+/* ================= SPHERE ================= */
+.wrapper{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px 0 120px;
+}
+
+.container{
+  width:500px;
+  height:500px;
+  position:relative;
+  touch-action:none;
+}
+
+.item{
+  position:absolute;
+  border-radius:50%;
+  overflow:hidden;
+  cursor:pointer;
+}
+.item img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* ================= MODAL ================= */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.9);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:2000;
+}
+.modal img{
+  max-width:90%;
+  max-height:90%;
+  border-radius:14px;
+}
+.close{
+  position:absolute;
+  top:20px;
+  right:30px;
+  font-size:30px;
+  cursor:pointer;
+}
+
+/* ================= FOOTER ================= */
+footer{
+  background:#000;
+  border-top:1px solid #1f1f1f;
+  text-align:center;
+  padding:30px 20px;
+  color:#888;
+  font-size:14px;
+}
+
+/* ================= MOBILE ================= */
+@media(max-width:768px){
+  .container{width:320px;height:320px}
+  .about h1{font-size:30px}
+  .section-title{font-size:22px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ELLIPSE HEADER -->
+<!-- <div class="header-wrap">
+<header>
+  <img src="Logo.png">
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="courses.html">Courses</a>
+    <a href="about.html">About</a>
+  </nav>
+</header>
+</div> -->
+<header>
+    <div class="logo">
+      <img src="assets/Logo.png" alt="Skillnex Logo" /> <span>SkillNex Academy</span>
+    </div>
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+    <nav id="navMenu">
+      <a href="index.html">Home</a>
+      <a href="courses.html">Courses</a>
+      <a href="">AI Learning</a>
+      <a href="about.html">About</a>
+      <a href="#">Contact</a>
+    </nav>
+  </header>
+
+<!-- ABOUT -->
+<section class="about">
+  <h1>About Skillnex Academy</h1>
+  <p>
+    Skillnex Academy is a modern computer training institute managed by
+    <b>Shristi Online Center</b>.
+  </p>
+  <p>
+    We focus on practical learning and industry-ready skills.
+  </p>
+</section>
+
+<!-- OUR STUDENTS -->
+<h2 class="section-title">Our Previous Year Students</h2>
+
+<!-- SPHERE -->
+<div class="wrapper">
+  <div class="container" id="sphere"></div>
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <span class="close" id="closeBtn">✕</span>
+  <img id="modalImg">
+</div>
+
+
+
+<!-- FOOTER -->
+<footer>
+  © 2026 Skillnex Academy · Managed by Shristi Online Center
+</footer>
+
+<script>
+const container=document.getElementById("sphere");
+const modal=document.getElementById("modal");
+const modalImg=document.getElementById("modalImg");
+const closeBtn=document.getElementById("closeBtn");
+
+const total=40;
+let radius=window.innerWidth<600?140:200;
+let angleY=0,angleX=0,isDragging=false,lastX=0,lastY=0;
+
+const images=[
+ "images/1.jpeg","images/2.jpeg","images/3.jpeg","images/4.jpeg",
+ "images/5.jpg","images/7.jpg","images/8.jpg","images/9.jpg","images/10.jpg","images/11.jpeg",
+ "images/12.jpeg","images/13.jpg"
+];
+
+const points=[];
+function generatePoints(){
+ points.length=0;
+ for(let i=0;i<total;i++){
+  const phi=Math.acos(-1+(2*i)/total);
+  const theta=Math.sqrt(total*Math.PI)*phi;
+  points.push({
+   x:radius*Math.cos(theta)*Math.sin(phi),
+   y:radius*Math.sin(theta)*Math.sin(phi),
+   z:radius*Math.cos(phi)
+  });
+ }
+}
+generatePoints();
+
+for(let i=0;i<total;i++){
+ const div=document.createElement("div");
+ div.className="item";
+ div.innerHTML=`<img src="${images[i%images.length]}">`;
+ div.onclick=()=>{
+  modal.style.display="flex";
+  modalImg.src=div.querySelector("img").src;
+ };
+ container.appendChild(div);
+}
+
+function render(){
+ document.querySelectorAll(".item").forEach((item,i)=>{
+  let {x,y,z}=points[i];
+  let dx=x*Math.cos(angleY)-z*Math.sin(angleY);
+  let dz=z*Math.cos(angleY)+x*Math.sin(angleY);
+  let dy=y*Math.cos(angleX)-dz*Math.sin(angleX);
+  dz=dz*Math.cos(angleX)+y*Math.sin(angleX);
+
+  const scale=(dz+radius)/(2*radius);
+  const size=(window.innerWidth<600?60:80)*scale;
+
+  item.style.width=size+"px";
+  item.style.height=size+"px";
+  item.style.left=(container.clientWidth/2+dx-size/2)+"px";
+  item.style.top =(container.clientHeight/2+dy-size/2)+"px";
+  item.style.opacity=scale;
+  item.style.zIndex=Math.floor(scale*100);
+ });
+ requestAnimationFrame(render);
+}
+render();
+
+function autoSpin(){
+ if(!isDragging) angleY+=0.002;
+ requestAnimationFrame(autoSpin);
+}
+autoSpin();
+
+/* DESKTOP */
+container.onmousedown=e=>{isDragging=true;lastX=e.clientX;lastY=e.clientY};
+document.onmousemove=e=>{
+ if(!isDragging)return;
+ angleY+=(e.clientX-lastX)*0.005;
+ angleX+=(e.clientY-lastY)*0.005;
+ lastX=e.clientX;lastY=e.clientY;
+};
+document.onmouseup=()=>isDragging=false;
+
+/* MOBILE */
+container.addEventListener("touchstart",e=>{
+ isDragging=true;
+ lastX=e.touches[0].clientX;
+ lastY=e.touches[0].clientY;
+},{passive:false});
+
+container.addEventListener("touchmove",e=>{
+ if(!isDragging)return;
+ e.preventDefault();
+ angleY+=(e.touches[0].clientX-lastX)*0.005;
+ angleX+=(e.touches[0].clientY-lastY)*0.005;
+ lastX=e.touches[0].clientX;
+ lastY=e.touches[0].clientY;
+},{passive:false});
+
+container.addEventListener("touchend",()=>isDragging=false);
+
+closeBtn.onclick=()=>modal.style.display="none";
+modal.onclick=()=>modal.style.display="none";
+
+  function toggleMenu() {
+      const menu = document.getElementById('navMenu');
+      menu.style.display = menu.style.display === 'flex' ? 'none' : 'flex';
+    }
+</script>
+
+</body>
+</html>

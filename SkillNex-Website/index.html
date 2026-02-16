@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skillnex | Coaching & AI Learning</title>
+  <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #0f0f0f;
+      color: #ffffff;
+    }
+
+    /* ================= HEADER (SAME AS HOME) ================= */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 32px;
+      background: #000;
+      border-bottom: 1px solid #1f1f1f;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo img {
+      height: 60px;
+    }
+
+    nav a {
+      color: #cfcfcf;
+      text-decoration: none;
+      margin-left: 24px;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: #00e5a8;
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 26px;
+      cursor: pointer;
+    }
+
+    /* @media(max-width:900px){
+  header{
+    padding:6px 16px;
+  }
+  .hero {
+        grid-template-columns: 1fr;
+        padding: 50px 20px;
+      }
+
+      .hero h1 {
+        font-size: 34px;
+      }
+}
+
+@media(max-width:480px){
+  .menu-toggle{
+    display:block;
+  }
+
+  nav{
+    position:absolute;
+    top:72px;
+    left:0;
+    width:100%;
+    background:#000;
+    display:none;
+    flex-direction:column;
+    border-top:1px solid #1f1f1f;
+  }
+
+  nav a{
+    padding:14px 20px;
+    border-bottom:1px solid #1f1f1f;
+    margin:0;
+  }
+
+  
+} */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 40px;
+      padding: 80px 40px;
+      max-width: 1300px;
+      margin: auto;
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      line-height: 1;
+      margin-bottom: 20px;
+    }
+
+    .subtext {
+      font-size: 18px;
+      font-weight: 500;
+      color: #f2eeee;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #cfcfcf;
+      margin-bottom: 32px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #00e5a8;
+      color: #000;
+      padding: 14px 28px;
+      border-radius: 6px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .btn.secondary {
+      background: transparent;
+      border: 1px solid #2a2a2a;
+      color: #fff;
+      margin-left: 16px;
+    }
+
+    .hero-card {
+      background: #111;
+      border: 1px solid #1f1f1f;
+      border-radius: 16px;
+      padding: 28px;
+      border-color: #00e5a8;
+      box-shadow: 0 0 30px rgba(0, 229, 168, .25);
+    }
+
+    section {
+      padding: 80px 40px;
+      max-width: 1300px;
+      margin: auto;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .feature {
+      background: #111;
+      border: 1px solid #1f1f1f;
+      border-radius: 14px;
+      padding: 24px;
+      border-color: #00e5a8;
+      box-shadow: 0 0 10px rgba(0, 229, 168, .25);
+    }
+
+    footer {
+      padding: 32px 40px;
+      border-top: 1px solid #1f1f1f;
+      background: #000;
+      text-align: center;
+      color: #888;
+    }
+
+    @media (max-width: 900px) {
+      header {
+        padding: 14px 20px;
+      }
+
+      nav a {
+        margin-left: 14px;
+        font-size: 14px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 50px 20px;
+      }
+
+      .hero h1 {
+        font-size: 34px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      nav {
+        position: absolute;
+        top: 64px;
+        right: 0;
+        background: #000;
+        width: 100%;
+        display: none;
+        flex-direction: column;
+        border-top: 1px solid #1f1f1f;
+      }
+
+      nav a {
+        padding: 14px 20px;
+        border-bottom: 1px solid #1f1f1f;
+      }
+
+      .hero h1 {
+        font-size: 28px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+    }
+
+    .hero h1 {
+      font-size: 28px;
+    }
+
+    .hero p {
+      font-size: 16px;
+    }
+
+    /* section 2 */
+    .team-section {
+      padding: 90px 20px;
+      background: #0f0f0f;
+      text-align: center;
+    }
+
+    .team-title {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    .team-subtitle {
+      color: #aaa;
+      font-size: 15px;
+      margin-bottom: 60px;
+    }
+
+    .team-container {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .team-card {
+      width: 240px;
+      background: #111;
+      border: 1px solid #1f1f1f;
+      border-radius: 18px;
+      padding: 28px 18px 30px;
+      transition: .3s ease;
+    }
+
+    .team-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 18px 35px rgba(0, 0, 0, .5);
+    }
+
+    .team-card.highlight {
+      border-color: #00e5a8;
+    }
+
+    .team-photo {
+      width: 110px;
+      height: 110px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #00e5a8, #0066ff);
+      padding: 4px;
+    }
+
+    .team-photo img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #000;
+    }
+
+    .team-card h3 {
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+
+    .team-role {
+      color: #00e5a8;
+      font-size: 13px;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .team-caption {
+      font-size: 13px;
+      color: #cfcfcf;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .team-phone {
+      color: #00e5a8;
+      font-size: 14px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .team-phone:hover {
+      text-decoration: underline;
+    }
+
+    /* Mobile */
+    @media(max-width:768px) {
+      .team-card {
+        width: 90%;
+        max-width: 320px;
+      }
+    }
+
+    /* CALLBACK BUTTON */
+    .callback-btn {
+      border: 1px solid #2a2a2a;
+      padding: 8px 14px;
+      border-radius: 6px;
+      color: #00e5a8;
+      font-size: 14px;
+    }
+
+    /* OVERLAY */
+    .callback-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+    }
+
+    /* MODAL */
+    .callback-modal {
+      background: #0f0f0f;
+      border: 1px solid #1f1f1f;
+      width: 100%;
+      max-width: 420px;
+      padding: 30px;
+      border-radius: 18px;
+      position: relative;
+      animation: popup .3s ease;
+    }
+
+    @keyframes popup {
+      from {
+        transform: scale(.9);
+        opacity: 0
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1
+      }
+    }
+
+    .callback-modal h2 {
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .callback-modal .subtitle {
+      text-align: center;
+      font-size: 13px;
+      color: #aaa;
+      margin-bottom: 20px;
+    }
+
+    /* CLOSE */
+    .close-btn {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      font-size: 22px;
+      cursor: pointer;
+      color: #aaa;
+    }
+
+    /* FORM */
+    .callback-modal label {
+      font-size: 13px;
+      color: #bbb;
+      margin-top: 12px;
+      display: block;
+    }
+
+    .callback-modal input,
+    .callback-modal select,
+    .callback-modal textarea {
+      width: 100%;
+      margin-top: 6px;
+      padding: 12px;
+      background: #161616;
+      border: 1px solid #2a2a2a;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 14px;
+    }
+
+    .callback-modal textarea {
+      resize: none;
+      height: 80px;
+    }
+
+    /* PHONE */
+.phone-box{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.country-code{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#000;
+  border:1px solid #2a2a2a;
+  padding:12px 14px;
+  border-radius:8px;
+  font-size:14px;
+  white-space:nowrap;
+  height:46px;
+}
+
+.phone-box input{
+  flex:1;
+  height:46px;
+}
+
+
+    /* SUBMIT */
+  .submit-btn{
+  margin-top:20px;
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:10px;
+  background:linear-gradient(135deg,#00e5a8,#00c896);
+  color:#000;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.3s ease;
+  
+}
+
+.submit-btn:hover{
+  background:linear-gradient(135deg,#00c896,#00e5a8);
+}
+
+
+    /* MOBILE */
+    @media(max-width:480px) {
+      .callback-modal {
+        margin: 0 14px;
+        padding: 24px;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="Style.css">
+  <script src="script.js"></script>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">
+      <img src="assets/Logo.png" alt="Skillnex Logo" /> <span>SkillNex Academy</span>
+    </div>
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+    <nav id="navMenu">
+      <a href="index.html">Home</a>
+      <a href="enroll.html">Registration</a>
+      <a href="courses.html">Courses</a>
+      <a href="ai.html">AI Learning</a>
+      <a href="about.html">About</a>
+      <a href="#">Contact</a>
+      <a href="javascript:void(0)"  onclick="openCallback()">
+        Request a Callback
+      </a>
+
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>
+        Skillnex Academy<br>
+        <span class="subtext">Managed by Shristi Online Center</span>
+      </h1>
+
+      <p>आसान‑भाषा modern learning Academy for coaching, AI‑based practice, smart tests, and career‑focused growth.</p>
+      <a href="enroll.html" class="btn">Enroll</a>
+      <a href="courses.html" class="btn secondary">Explore Courses</a>
+    </div>
+    <div class="hero-card">
+      <h3>AI Smart Learning</h3>
+      <p>Automated notes, tests, progress tracking, and personalized learning — all in one single platform.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 style="margin-bottom:32px;">Why Skillnex?</h2>
+    <div class="features">
+      <div class="feature">
+        <h3>🎓 Coaching Ready</h3>
+        <p>Perfect for institutes, coaching centers, and personal mentors.</p>
+      </div>
+      <div class="feature">
+        <h3>֎ AI Powered</h3>
+        <p>AI generates tests, explanations, and practice material automatically.</p>
+      </div>
+      <div class="feature">
+        <h3>📊 Progress Tracking</h3>
+        <p>Student dashboards, performance insights, and reports.</p>
+      </div>
+      <div class="feature">
+        <h3>🌐 One Page System</h3>
+        <p>Entire website and platform works smoothly in a single page.</p>
+      </div>
+    </div>
+  </section>
+  <!-- section 2 -->
+  <section class="team-section">
+
+    <h2 class="team-title">Our Core Team</h2>
+    <p class="team-subtitle">
+      A dedicated team working together to run SkillNex Academy
+    </p>
+
+    <div class="team-container">
+
+      <div class="team-card">
+        <div class="team-photo">
+          <img src="assets/team1.jpg" alt="Cyber Cafe Manager">
+        </div>
+        <h3>Maheshwar Pandey</h3>
+        <span class="team-role">Operations & cyber cafe</span>
+        <p class="team-caption">
+          Manages admissions, documentation and daily operations.
+        </p>
+        <a href="tel:9110109565" class="team-phone">📞9110109565</a>
+      </div>
+
+      <div class="team-card">
+        <div class="team-photo">
+          <img src="assets/team2.jpg" alt="Software Engineer">
+        </div>
+        <h3>Anil Prasad</h3>
+        <span class="team-role">Software engineer</span>
+        <p class="team-caption">
+          Handles website, software systems and AI tools.
+        </p>
+        <a href="tel:9408975210" class="team-phone">📞 9408975210</a>
+      </div>
+
+      <div class="team-card ">
+        <div class="team-photo">
+          <img src="assets/team3.jpg" alt="Ashukumar">
+        </div>
+        <h3>Aashu Kumar</h3>
+        <span class="team-role">Computer & AI Trainer</span>
+        <p class="team-caption">
+          Teaching practical computer skills and guiding students.
+        </p>
+        <a href="tel:6203576797" class="team-phone">📞 6203576797</a>
+      </div>
+
+      <div class="team-card">
+        <div class="team-photo">
+          <img src="assets/team4.jpg" alt="Academic Teacher">
+        </div>
+        <h3>Anup Kumar</h3>
+        <span class="team-role">Class 10th – 12th</span>
+        <p class="team-caption">
+          Focused on board preparation and strong fundamentals.
+        </p>
+        <a href="tel:8651394319" class="team-phone">📞 8651394319</a>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ===== CALLBACK MODAL START ===== -->
+  <div class="callback-overlay" id="callbackOverlay">
+
+    <div class="callback-modal">
+
+      <span class="close-btn" onclick="closeCallback()">✕</span>
+
+      <h2>Request a Callback</h2>
+      <p class="subtitle">Fill the form below to request a callback</p>
+
+      <form>
+
+        <label>Name</label>
+        <input type="text" placeholder="Enter your name" required>
+
+        <label>Phone Number</label>
+        <div class="phone-box">
+          <span class="country-code">🇮🇳 +91</span>
+          <input type="tel" placeholder="Enter your number" required>
+        </div>
+<!-- 
+        <label>Preferred Time</label>
+        <input type="datetime-local"> -->
+
+        <label>Message</label>
+        <textarea placeholder="Write your message"></textarea>
+
+        <button type="submit" class="submit-btn">
+          Submit Request
+        </button>
+
+      </form>
+
+    </div>
+  </div>
+  <!-- ===== CALLBACK MODAL END ===== -->
+
+  <footer>
+    © 2026 Skillnex. All rights reserved.
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      const menu = document.getElementById('navMenu');
+      menu.style.display = menu.style.display === 'flex' ? 'none' : 'flex';
+    }
+
+    function openCallback() {
+      const modal = document.getElementById("callbackOverlay");
+      if (modal) {
+        modal.style.display = "flex";
+      } else {
+        console.error("callbackOverlay not found");
+      }
+    }
+
+    function closeCallback() {
+      const modal = document.getElementById("callbackOverlay");
+      if (modal) {
+        modal.style.display = "none";
+      }
+    }
+
+
+
+    function openCallback() {
+      const modal = document.getElementById("callbackOverlay");
+      if (!modal) {
+        alert("Callback modal missing in HTML");
+        return;
+      }
+      modal.style.display = "flex";
+    }
+
+    function closeCallback() {
+      const modal = document.getElementById("callbackOverlay");
+      if (modal) {
+        modal.style.display = "none";
+      }
+    }
+  </script>
+</body>
+
+</html>

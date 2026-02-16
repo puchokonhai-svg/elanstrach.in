@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Learning | SkillNex Academy</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:'Segoe UI',sans-serif;
+  background:#0f0f0f;
+  color:#fff;
+}
+
+/* ================= HEADER ================= */
+header{
+  background:#000;
+  border-bottom:1px solid #1f1f1f;
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+.navbar{
+  max-width:1300px;
+  margin:auto;
+  padding:6px 24px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.logo img{height:56px}
+.logo span{font-size:16px;font-weight:600}
+
+nav{display:flex;gap:24px}
+nav a{
+  color:#cfcfcf;
+  text-decoration:none;
+  font-weight:500;
+}
+nav a:hover{color:#00e5a8}
+
+.menu-toggle{
+  display:none;
+  font-size:26px;
+  cursor:pointer;
+}
+
+/* ================= HERO ================= */
+.ai-hero{
+  padding:110px 20px;
+  text-align:center;
+  background:radial-gradient(circle at top,#1a1a1a,#000);
+}
+.ai-hero h1{
+  font-size:46px;
+  margin-bottom:14px;
+}
+.ai-hero p{
+  font-size:18px;
+  color:#b5b5b5;
+  max-width:900px;
+  margin:auto;
+}
+
+/* ================= CONTENT ================= */
+.ai-container{
+  max-width:1200px;
+  margin:auto;
+  padding:90px 20px;
+}
+
+.ai-section{
+  margin-bottom:90px;
+}
+
+.ai-section h2{
+  font-size:32px;
+  margin-bottom:14px;
+  color:#00e5a8;
+}
+
+.ai-section p{
+  font-size:16px;
+  line-height:1.75;
+  color:#cfcfcf;
+  margin-bottom:14px;
+}
+
+.ai-section ul{
+  margin-left:20px;
+}
+.ai-section li{
+  font-size:15px;
+  color:#cfcfcf;
+  margin-bottom:8px;
+}
+
+/* MODULE BLOCK */
+.ai-module{
+  display:flex;
+  gap:40px;
+  align-items:center;
+  margin-bottom:80px;
+}
+
+.ai-module.reverse{
+  flex-direction:row-reverse;
+}
+
+.ai-text{
+  flex:1;
+}
+
+.ai-text h3{
+  font-size:26px;
+  margin-bottom:12px;
+  color:#00e5a8;
+}
+
+.ai-text p{
+  font-size:16px;
+  line-height:1.7;
+  color:#cfcfcf;
+  margin-bottom:12px;
+}
+
+.ai-image{
+  flex:1;
+}
+
+.ai-image img{
+  width:100%;
+  border-radius:18px;
+  border:1px solid #1f1f1f;
+}
+
+/* HIGHLIGHT BOX */
+.ai-highlight{
+  background:#111;
+  border-left:4px solid #00e5a8;
+  padding:22px;
+  font-size:16px;
+  color:#e5e5e5;
+}
+
+/* ================= FOOTER ================= */
+footer{
+  background:#000;
+  border-top:1px solid #1f1f1f;
+  padding:30px 16px;
+  text-align:center;
+  color:#888;
+  font-size:14px;
+}
+
+/* ================= MOBILE ================= */
+@media(max-width:768px){
+  .menu-toggle{display:block}
+  nav{
+    position:absolute;
+    top:70px;
+    left:0;
+    width:100%;
+    background:#000;
+    display:none;
+    flex-direction:column;
+    border-top:1px solid #1f1f1f;
+  }
+  nav a{
+    padding:14px 20px;
+    border-bottom:1px solid #1f1f1f;
+  }
+  .ai-hero h1{font-size:32px}
+  .ai-module,
+  .ai-module.reverse{
+    flex-direction:column;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="navbar">
+    <div class="logo">
+      <img src="assets/Logo.png">
+      <span>SkillNex Academy</span>
+    </div>
+
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+    <nav id="navMenu">
+      <a href="index.html">Home</a>
+      <a href="courses.html">Courses</a>
+      <a href="ai-learning.html">AI Learning</a>
+      <a href="about.html">About</a>
+      <a href="enroll.html">Enroll</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="ai-hero">
+  <h1>AI Learning at SkillNex Academy</h1>
+  <p>
+    Future-ready education with Artificial Intelligence, Generative AI
+    and Machine Learning in a simple and practical way
+  </p>
+</section>
+
+<!-- CONTENT -->
+<div class="ai-container">
+
+  <div class="ai-section">
+    <h2>What is Artificial Intelligence?</h2>
+    <p>
+      Artificial Intelligence (AI) is the technology that enables machines
+      and software to think, learn, and make decisions like humans.
+      AI is already part of daily life through smartphones, search engines,
+      smart apps, and digital assistants.
+    </p>
+  </div>
+
+  <!-- MODULE 1 -->
+  <div class="ai-module">
+    <div class="ai-text">
+      <h3>Module 1: AI Foundations</h3>
+      <p>
+        This module builds a strong base by explaining how AI works
+        and where it is used in the real world.
+      </p>
+      <ul>
+        <li>Introduction to Artificial Intelligence</li>
+        <li>Examples of AI in daily life</li>
+        <li>AI vs Human Intelligence</li>
+        <li>Future scope of AI</li>
+      </ul>
+    </div>
+    <div class="ai-image">
+      <img src="assets/ai-foundation.jpg" alt="AI Foundations">
+    </div>
+  </div>
+
+  <!-- MODULE 2 -->
+  <div class="ai-module reverse">
+    <div class="ai-text">
+      <h3>Module 2: ChatGPT & Generative AI</h3>
+      <p>
+        Learn how Generative AI tools like ChatGPT help in education,
+        creativity, and productivity.
+      </p>
+      <ul>
+        <li>What is Generative AI?</li>
+        <li>Using ChatGPT for notes and doubt solving</li>
+        <li>Prompt writing skills</li>
+        <li>Understanding AI limitations</li>
+      </ul>
+    </div>
+    <div class="ai-image">
+      <img src="assets/chatgpt-genai.jpg" alt="ChatGPT Generative AI">
+    </div>
+  </div>
+
+  <!-- MODULE 3 -->
+  <div class="ai-module">
+    <div class="ai-text">
+      <h3>Module 3: Machine Learning (ML)</h3>
+      <p>
+        Machine Learning allows systems to learn from data
+        and improve automatically.
+      </p>
+      <ul>
+        <li>What is data?</li>
+        <li>How machines learn</li>
+        <li>Prediction & classification</li>
+        <li>Real-life ML examples</li>
+      </ul>
+    </div>
+    <div class="ai-image">
+      <img src="assets/machine-learning.jpg" alt="Machine Learning">
+    </div>
+  </div>
+
+  <!-- MODULE 4 -->
+  <div class="ai-module reverse">
+    <div class="ai-text">
+      <h3>Module 4: AI for School Students</h3>
+      <p>
+        AI tools help Class 10th & 12th students learn better
+        without replacing teachers.
+      </p>
+      <ul>
+        <li>Concept explanation with AI</li>
+        <li>Practice & revision support</li>
+        <li>Exam preparation guidance</li>
+        <li>Time management techniques</li>
+      </ul>
+    </div>
+    <div class="ai-image">
+      <img src="assets/ai-students.jpg" alt="AI for Students">
+    </div>
+  </div>
+
+  <!-- MODULE 5 -->
+  <div class="ai-module">
+    <div class="ai-text">
+      <h3>Module 5: AI for Career & Skills</h3>
+      <p>
+        AI is a powerful career-support tool when used correctly.
+      </p>
+      <ul>
+        <li>Resume & CV building</li>
+        <li>Interview preparation</li>
+        <li>Programming assistance</li>
+        <li>Creative content generation</li>
+      </ul>
+    </div>
+    <div class="ai-image">
+      <img src="assets/ai-career.jpg" alt="AI Career Skills">
+    </div>
+  </div>
+
+  <!-- MODULE 6 -->
+  <div class="ai-module reverse">
+    <div class="ai-text">
+      <h3>Module 6: Ethics & Responsible AI</h3>
+      <p>
+        Ethical and safe usage of AI is an important part of learning.
+      </p>
+      <ul>
+        <li>Responsible AI usage</li>
+        <li>Avoiding over-dependence</li>
+        <li>Academic honesty</li>
+        <li>Data privacy & safety</li>
+      </ul>
+    </div>
+    <div class="ai-image">
+      <img src="assets/ai-ethics.jpg" alt="AI Ethics">
+    </div>
+  </div>
+
+  <div class="ai-highlight">
+    🚀 At SkillNex Academy, AI does not replace teachers.
+    It works together with teachers to create confident,
+    skilled and future-ready students.
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  © 2026 SkillNex Academy · Managed by Shristi Online Center
+</footer>
+
+<script>
+function toggleMenu(){
+  const nav=document.getElementById("navMenu");
+  nav.style.display = nav.style.display==="flex" ? "none" : "flex";
+}
+</script>
+
+</body>
+</html>

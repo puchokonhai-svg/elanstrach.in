@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skillnex | Courses</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #0f0f0f;
+      color: #fff;
+    }
+
+    /* ================= HEADER (SAME AS HOME) ================= */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 32px;
+      background: #000;
+      border-bottom: 1px solid #1f1f1f;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo img {
+      height: 60px;
+    }
+
+    nav a {
+      color: #cfcfcf;
+      text-decoration: none;
+      margin-left: 24px;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: #00e5a8;
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 26px;
+      cursor: pointer;
+    }
+    .menu-toggle:hover{
+      color: #00e5a8;
+    }
+    /* ================= PAGE ================= */
+    .container {
+      max-width: 1300px;
+      margin: auto;
+      padding: 70px 20px;
+    }
+
+    .container h1 {
+      font-size: 42px;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      color: #b5b5b5;
+      margin-bottom: 40px;
+      font-size: 16px;
+    }
+
+    /* ================= COURSES ================= */
+    .courses {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .course {
+      background: #111;
+      border: 1px solid #1f1f1f;
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    .course h3 {
+      margin-bottom: 10px;
+    }
+
+    .course p {
+      color: #cfcfcf;
+      margin-bottom: 8px;
+    }
+
+    .price {
+      color: #00e5a8;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    /* syllabus */
+    .syllabus-btn {
+      display: inline-block;
+      margin-top: 8px;
+      color: #00e5a8;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .syllabus-btn:hover {
+      text-decoration: underline;
+    }
+
+    .syllabus {
+      display: none;
+      margin-top: 12px;
+      color: #cfcfcf;
+      font-size: 14px;
+    }
+
+    .syllabus ul {
+      padding-left: 18px;
+    }
+
+    .syllabus li {
+      margin-bottom: 6px;
+    }
+
+    /* ================= FOOTER ================= */
+    /* footer {
+      padding: 30px 20px;
+      border-top: 1px solid #1f1f1f;
+      background: #000;
+      text-align: center;
+      color: #888;
+    } */
+/* ================= FOOTER ================= */
+.site-footer{
+  background:#000;
+  border-top:1px solid #1f1f1f;
+  color:#cfcfcf;
+  margin-top:80px;
+}
+
+.footer-wrap{
+  max-width:1300px;
+  margin:auto;
+  padding:60px 20px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:40px;
+}
+
+.footer-box h3{
+  font-size:20px;
+  margin-bottom:12px;
+  color:#fff;
+}
+
+.footer-box h4{
+  font-size:16px;
+  margin-bottom:12px;
+  color:#fff;
+}
+
+.footer-box p{
+  font-size:14px;
+  line-height:1.6;
+  color:#b5b5b5;
+  margin-bottom:8px;
+}
+
+.footer-box a{
+  color:#00e5a8;
+  text-decoration:none;
+  font-size:14px;
+}
+
+.footer-box a:hover{
+  text-decoration:underline;
+}
+
+.managed{
+  margin-top:10px;
+  color:#aaa;
+}
+
+/* MAP CARD */
+.map-box{
+  max-width:320px;
+}
+
+.map-card{
+  width:100%;
+  height:180px;
+  border-radius:14px;
+  overflow:hidden;
+  border:1px solid #1f1f1f;
+  background:#111;
+}
+
+.map-card iframe{
+  width:100%;
+  height:100%;
+  border:0;
+  filter:grayscale(0.9) contrast(1.1);
+}
+
+.map-btn{
+  display:inline-block;
+  margin-top:10px;
+  font-size:13px;
+  font-weight:500;
+  color:#00e5a8;
+}
+
+.footer-bottom{
+  text-align:center;
+  padding:18px 10px;
+  border-top:1px solid #1f1f1f;
+  font-size:13px;
+  color:#888;
+}
+
+/* 📱 MOBILE */
+@media(max-width:600px){
+  .footer-wrap{
+    text-align:center;
+  }
+  .map-box{
+    max-width:100%;
+  }
+  .map-card{
+    height:200px;
+  }
+}
+
+
+/* Mobile */
+@media(max-width:600px){
+  .footer-wrap{
+    text-align:center;
+  }
+}
+
+
+    /* ================= MOBILE ================= */
+    @media(max-width:900px) {
+      header {
+        padding: 6px 16px;
+      }
+    }
+
+    @media(max-width:480px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      nav {
+        position: absolute;
+        top: 72px;
+        left: 0;
+        width: 100%;
+        background: #000;
+        display: none;
+        flex-direction: column;
+        border-top: 1px solid #1f1f1f;
+      }
+
+      nav a {
+        padding: 14px 20px;
+        border-bottom: 1px solid #1f1f1f;
+        margin: 0;
+      }
+
+      .container h1 {
+        font-size: 30px;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">
+      <img src="assets/Logo.png">
+      <span>SkillNex Academy</span>
+    </div>
+
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+    <nav id="navMenu">
+      <a href="index.html">Home</a>
+      <a href="enroll.html">Enroll</a>
+      <a href="ai.html">AI Learning</a>
+      <a href="about.html">About</a>
+      <a href="#">Contact</a>
+      <a href="#">Login</a>
+      <a href="javascript:void(0)"  onclick="openCallback()">
+        Request a Callback
+      </a>
+
+    </nav>
+  </header>
+
+  <!-- COURSES -->
+  <div class="container">
+    <h1>Our Courses</h1>
+    <p class="subtitle">Industry-ready courses with practical coaching & AI-assisted learning</p>
+
+    <div class="courses">
+
+      <div class="course">
+        <h3>Basic Computer & MS Office</h3>
+        <p>Duration: 6 Months</p>
+        <p class="price">₹2,500</p>
+        <span class="syllabus-btn" onclick="toggleSyllabus('basic')">View Syllabus</span>
+        <div id="basic" class="syllabus">
+          <ul>
+            <li>Computer Fundamentals</li>
+            <li>Windows & File Management</li>
+            <li>MS Word</li>
+            <li>MS Excel</li>
+            <li>MS PowerPoint</li>
+            <li>Internet & Email</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="course">
+        <h3>DCA</h3>
+        <p>Duration: 8 Months</p>
+        <p class="price">₹4,000</p>
+        <span class="syllabus-btn" onclick="toggleSyllabus('dca')">View Syllabus</span>
+        <div id="dca" class="syllabus">
+          <ul>
+            <li>Computer Basics</li>
+            <li>MS Office</li>
+            <li>Tally Basics</li>
+            <li>Internet Technology</li>
+            <li>HTML Basics</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="course">
+        <h3>ADCA (Advance)</h3>
+        <p>Duration: 12 Months</p>
+        <p class="price">₹6,500</p>
+        <span class="syllabus-btn" onclick="toggleSyllabus('adca')">View Syllabus</span>
+        <div id="adca" class="syllabus">
+          <ul>
+            <li>Advanced MS Office</li>
+            <li>Tally with GST</li>
+            <li>Computerized Accounting</li>
+            <li>Basic Programming</li>
+            <li>Project Work</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="course">
+        <h3>C / C++</h3>
+        <p>Duration: 6 Months</p>
+        <p class="price">₹4,000</p>
+      </div>
+      <div class="course">
+        <h3>Web Development</h3>
+        <p>Duration: 6 Months</p>
+        <p class="price">₹5,000</p>
+      </div>
+      <div class="course">
+        <h3>Mobile App Development</h3>
+        <p>Duration: 6 Months</p>
+        <p class="price">₹5,000</p>
+      </div>
+      <div class="course">
+        <h3>IOT</h3>
+        <p>Duration: 3 Months</p>
+        <p class="price">₹3,000</p>
+      </div>
+      <div class="course">
+        <h3>Creative Design</h3>
+        <p>Duration: 3 Months</p>
+        <p class="price">₹4,000</p>
+      </div>
+      <div class="course">
+        <h3>H/W Networking</h3>
+        <p>Duration: 3 Months</p>
+        <p class="price">₹2,500</p>
+      </div>
+      <div class="course">
+        <h3>UI / UX Design</h3>
+        <p>Duration: 5 Months</p>
+        <p class="price">₹4,000</p>
+      </div>
+      <div class="course">
+        <h3>Typing Course</h3>
+        <p>Monthly</p>
+        <p class="price">₹400 / Month</p>
+      </div>
+      <div class="course">
+        <h3>Python</h3>
+        <p>Duration: 2 Months</p>
+        <p class="price">Pocket frendly</p>
+      </div>
+      <div class="course">
+        <h3>Programming (Package)</h3>
+        <p>Python, JS, Java, C, C++, HTML, CSS, Flutter</p>
+        <p class="price">Custom Package</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+
+  <div class="footer-wrap">
+
+    <!-- ABOUT -->
+    <div class="footer-box">
+      <h3>SkillNex Academy</h3>
+      <p>
+        SkillNex Academy is a modern coaching and computer learning institute
+        focused on practical education, AI learning, and career-oriented skills.
+      </p>
+      <p class="managed">
+        Managed by <b>Shristi Online Center</b>
+      </p>
+    </div>
+
+    <!-- LOCATION TEXT -->
+    <div class="footer-box">
+      <h4>Address</h4>
+      <p>
+        📍 Chhitauli-Mor,<br>
+        Paramhans Baba,<br>
+        Near Shristi Online Center,<br>
+        Bihar, India
+      </p>
+
+      <p>
+        💬 <a href="https://wa.me/919000000000" target="_blank">WhatsApp Chat</a>
+      </p>
+
+      <p>
+        📘 <a href="#" target="_blank">Facebook – SkillNex Academy</a>
+      </p>
+
+      <p>
+        📸 <a href="#" target="_blank">Instagram – @skillnexacademy</a>
+      </p>
+    </div>
+
+    <!-- MAP BOX -->
+    <div class="footer-box map-box">
+      <h4>Our Location</h4>
+
+      <div class="map-card">
+        <iframe
+          src="https://www.google.com/maps?q=Chhitauli+Mor+Paramhans+Baba&output=embed"
+          loading="lazy">
+        </iframe>
+      </div>
+
+      <a class="map-btn"
+         href="https://www.google.com/maps/search/Chhitauli+Mor+Paramhans+Baba"
+         target="_blank">
+        View on Google Maps
+      </a>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2026 SkillNex Academy · All Rights Reserved
+  </div>
+
+</footer>
+
+
+  <script>
+    function toggleMenu() {
+      const menu = document.getElementById("navMenu");
+      menu.style.display = menu.style.display === "flex" ? "none" : "flex";
+    }
+
+    function toggleSyllabus(id) {
+      const el = document.getElementById(id);
+      el.style.display = el.style.display === "block" ? "none" : "block";
+    }
+  </script>
+
+</body>
+
+</html>

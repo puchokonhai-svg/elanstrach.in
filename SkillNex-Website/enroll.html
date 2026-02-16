@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enroll | SkillNex Academy</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Segoe UI',sans-serif;
+  background:#0f0f0f;
+  color:#fff;
+}
+
+/* ================= HEADER ================= */
+header{
+  position:sticky;
+  top:0;
+  z-index:1000;
+  background:#000;
+  border-bottom:1px solid #1f1f1f;
+}
+.navbar{
+  max-width:1300px;
+  margin:auto;
+  padding:6px 24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.logo img{height:56px}
+.logo span{font-size:16px;font-weight:600}
+
+nav{
+  display:flex;
+  gap:24px;
+}
+nav a{
+  color:#cfcfcf;
+  text-decoration:none;
+  font-weight:500;
+}
+nav a:hover{color:#00e5a8}
+
+.menu-toggle{
+  display:none;
+  font-size:26px;
+  cursor:pointer;
+}
+
+/* ================= FORM ================= */
+.container{
+  max-width:720px;
+  margin:40px auto 80px;
+  padding:24px;
+  background:#111;
+  border:1px solid #1f1f1f;
+  border-radius:16px;
+}
+
+h1{
+  text-align:center;
+  margin-bottom:24px;
+}
+
+.field{
+  margin-bottom:14px;
+}
+
+label{
+  display:block;
+  font-size:14px;
+  margin-bottom:6px;
+  color:#cfcfcf;
+}
+
+input,select{
+  width:100%;
+  padding:12px;
+  background:#000;
+  border:1px solid #2a2a2a;
+  color:#fff;
+  border-radius:6px;
+  font-size:14px;
+}
+
+/* gender */
+.gender{
+  display:flex;
+  gap:24px;
+}
+.gender label{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  cursor:pointer;
+}
+
+/* ================= TERMS ================= */
+.terms-toggle{
+  margin-top:18px;
+  color:#00e5a8;
+  font-size:14px;
+  cursor:pointer;
+  user-select:none;
+}
+
+.terms-box{
+  margin:17px;
+  padding:14px;
+  background:#000;
+  border:1px solid #2a2a2a;
+  border-radius:10px;
+  /* max-height:0;           */
+  overflow:hidden;
+  font-size:13px;
+  color:#cfcfcf;
+  transition:max-height .4s ease;
+}
+
+.terms-box.open{
+  max-height:600px;      /* 🔓 OPEN */
+  overflow-y:auto;
+}
+
+.terms-check{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-top:12px;
+  font-size:14px;
+  
+}
+.terms-check input{
+  width:16px;
+  height:16px;
+  margin:0;
+}
+
+/* ================= BUTTON ================= */
+button{
+  width:100%;
+  padding:14px;
+  margin-top:18px;
+  background:#00e5a8;
+  color:#000;
+  font-size:16px;
+  font-weight:600;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+  position:relative;
+}
+
+button.loading{
+  background:#999;
+  pointer-events:none;
+}
+button.loading::after{
+  content:"";
+  width:22px;
+  height:22px;
+  border:3px solid #fff;
+  border-top:3px solid transparent;
+  border-radius:50%;
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  animation:spin 1s linear infinite;
+}
+@keyframes spin{
+  0%{transform:translate(-50%,-50%) rotate(0deg)}
+  100%{transform:translate(-50%,-50%) rotate(360deg)}
+}
+
+/* ================= FOOTER ================= */
+footer{
+  background:#000;
+  border-top:1px solid #1f1f1f;
+  padding:28px 16px;
+  text-align:center;
+  color:#888;
+  font-size:14px;
+}
+
+/* ================= MOBILE ================= */
+@media(max-width:768px){
+  .menu-toggle{display:block}
+  nav{
+    position:absolute;
+    top:70px;
+    left:0;
+    width:100%;
+    background:#000;
+    display:none;
+    flex-direction:column;
+    border-top:1px solid #1f1f1f;
+  }
+  nav a{
+    padding:14px 20px;
+    border-bottom:1px solid #1f1f1f;
+  }
+  .container{
+    margin:30px 12px 60px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="navbar">
+    <div class="logo">
+      <img src="assets/Logo.png">
+      <span>SkillNex Academy</span>
+    </div>
+
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+    <nav id="navMenu">
+      <a href="index.html">Home</a>
+      <a href="courses.html">Courses</a>
+      <a href="about.html">About</a>
+      <a href="enroll.html">Enroll</a>
+    </nav>
+  </div>
+</header>
+
+<!-- FORM -->
+<div class="container">
+<h1>Student Enrollment</h1>
+
+<form id="enrollForm">
+
+  <div class="field">
+    <label>Student Name</label>
+    <input required id="name">
+  </div>
+<!-- 
+  <div class="field">
+    <label>Father Name</label>
+    <input required id="father">
+  </div> -->
+
+  <div class="field">
+    <label>Gender</label>
+    <div class="gender">
+      <label><input type="radio" name="gender" value="Male" required> Male</label>
+      <label><input type="radio" name="gender" value="Female" required> Female</label>
+    </div>
+  </div>
+
+  <!-- <div class="field">
+    <label>Date of Birth</label>
+    <input type="date" required id="dob">
+  </div> -->
+
+  <div class="field">
+    <label>Address</label>
+    <input required id="address">
+  </div>
+
+  <div class="field">
+    <label>Pin Code</label>
+    <input required id="pincode">
+  </div>
+
+  <div class="field">
+    <label>Phone Number</label>
+    <input required id="phone">
+  </div>
+
+  <!-- <div class="field">
+    <label>Alternate Phone (Optional)</label>
+    <input id="altphone">
+  </div> -->
+
+  <!-- <div class="field">
+    <label>Select Course</label>
+    <select required id="course">
+      <option value="">Select Course</option>
+      <option>Basic Computer & MS Office</option>
+      <option>DCA</option>
+      <option>ADCA</option>
+      <option>C / C++</option>
+      <option>Web Development</option>
+      <option>Mobile App Development</option>
+      <option>IOT</option>
+      <option>Creative Design</option>
+      <option>Hardware Networking</option>
+      <option>UI / UX Design</option>
+      <option>Typing</option>
+      <option>Programming Package</option>
+    </select>
+  </div> -->
+
+
+
+  
+  <!-- <div class="terms-check">
+    <input type="checkbox" required>
+    <span>I accept the Terms & Conditions</span>
+  </div> --> 
+
+  <button id="submitBtn">Enroll Now</button>
+
+</form>
+</div>
+  <!-- TERMS -->
+   <!-- <div class="terms-toggle" onclick="toggleTerms()">
+    Terms & Conditions 
+  </div> -->
+<div class="terms-box" id="termsBox">
+    <p><b>Terms and Conditions</b></p>
+    <p>1. Completion of the full course/package is mandatory.</p>
+    <p>2. Students must mention their own and guardian’s phone number.</p>
+    <p>3. Mobile phones are prohibited inside the classroom.</p>
+    <p>4. Fees must be paid on time.</p>
+    <p>5. Fees once paid are non-refundable.</p>
+    <p>6. Institute may change rules or faculty.</p>
+    <p>7. Misbehaviour may cancel admission.</p>
+    <hr style="margin:10px 0;border-color:#333">
+    <p><b>नियम एवं शर्तें</b></p>
+    <p>1. पूरा कोर्स/पैकेज पूरा करना अनिवार्य है।</p>
+    <p>2. सही मोबाइल नंबर देना आवश्यक है।</p>
+    <p>3. कक्षा में मोबाइल प्रतिबंधित है।</p>
+    <p>4. फीस समय पर जमा करनी होगी।</p>
+    <p>5. फीस वापस नहीं की जाएगी।</p>
+    <p>6. नियम बदलने का अधिकार सुरक्षित है।</p>
+    <p>7. अनुशासनहीनता पर प्रवेश रद्द हो सकता है।</p>
+  </div>
+
+
+<footer>
+  © 2026 SkillNex Academy · Managed by Shristi Online Center
+</footer>
+
+<script>
+function toggleMenu(){
+  const nav=document.getElementById("navMenu");
+  nav.style.display = nav.style.display==="flex" ? "none" : "flex";
+}
+
+function toggleTerms(){
+  document.getElementById("termsBox").classList.toggle("open");
+}
+
+const scriptURL="PASTE_YOUR_WEB_APP_URL_HERE";
+
+document.getElementById("enrollForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const btn=document.getElementById("submitBtn");
+  btn.classList.add("loading");
+
+  const gender=document.querySelector('input[name="gender"]:checked').value;
+
+  fetch(scriptURL,{
+    method:"POST",
+    body:JSON.stringify({
+      name:name.value,
+      father:father.value,
+      gender:gender,
+      dob:dob.value,
+      address:address.value,
+      pincode:pincode.value,
+      phone:phone.value,
+      altphone:altphone.value,
+      course:course.value
+    })
+  })
+  .then(()=>{
+    btn.classList.remove("loading");
+    btn.innerText="Submitted Successfully";
+    btn.style.background="#4caf50";
+    btn.style.color="#fff";
+    document.getElementById("enrollForm").reset();
+  })
+  .catch(()=>{
+    alert("Submission failed. Try again.");
+    btn.classList.remove("loading");
+  });
+});
+</script>
+
+</body>
+</html>
